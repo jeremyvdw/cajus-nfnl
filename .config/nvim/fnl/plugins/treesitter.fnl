@@ -12,6 +12,7 @@
                                    :clojure
                                    :commonlisp
                                    :dockerfile
+                                   :earthfile
                                    :fennel
                                    :gleam
                                    :html
@@ -24,4 +25,7 @@
                                    :python
                                    :racket
                                    :ruby
-                                   :yaml])))}]
+                                   :yaml])
+              (vim.api.nvim_create_autocmd "FileType" {:pattern {1 "Earthfile"}
+                                                       :callback (fn []
+                                                                   (vim.treesitter.start))})))}]
