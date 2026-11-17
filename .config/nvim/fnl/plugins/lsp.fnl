@@ -4,7 +4,12 @@
                                        vim.diagnostic.severity.INFO ""
                                        vim.diagnostic.severity.HINT ""}}})
 
-[{1 :neovim/nvim-lspconfig
+
+[{1 :barreiroleo/ltex-extra.nvim
+  ; :lazy true
+  :ft [:markdown :text :gitcommit :xhtml]}
+
+ {1 :neovim/nvim-lspconfig
   :config (fn []
             (let [diag_opts {:severity_sort true
                              :update_in_insert true
@@ -43,8 +48,18 @@
                                   :handlers handlers
                                   :before_init before_init})
 
+              ;; ltex/languagetool
+              (vim.lsp.enable :ltex_plus {:filetypes [:clojure :markdown :text :gitcommit :xhtml]
+                                          :flags {:debounce_text_changes 300}
+                                          :on_attach (fn []
+                                                       (let [ltex-extra (require :ltex_extra)]
+                                                         (ltex-extra.setup {:load_langs [:en-GB :fr-FR]
+                                                                            :init_check true
+                                                                            :log_level :debug})))
+                                          :ltex {:language :en-GB}})
+            
               ;; Python
-              (vim.lsp.enable :ruff)
+              ; (vim.lsp.enable :ruff)
               ;; Gleam
               (vim.lsp.enable :gleam)
               ;; Clojure

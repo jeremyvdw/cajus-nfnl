@@ -31,9 +31,13 @@ local function _1_()
   end
   on_attach = _3_
   vim.lsp.config("*", {on_attach = on_attach, handlers = handlers, before_init = before_init})
-  vim.lsp.enable("ruff")
+  local function _4_()
+    local ltex_extra = require("ltex_extra")
+    return ltex_extra.setup({load_langs = {"en-GB", "fr-FR"}, init_check = true, log_level = "debug"})
+  end
+  vim.lsp.enable("ltex_plus", {filetypes = {"clojure", "markdown", "text", "gitcommit", "xhtml"}, flags = {debounce_text_changes = 300}, on_attach = _4_, ltex = {language = "en-GB"}})
   vim.lsp.enable("gleam")
-  local function _4_(bufnr, on_dir)
+  local function _5_(bufnr, on_dir)
     local pattern = vim.api.nvim_buf_get_name(bufnr)
     local util = require("lspconfig.util")
     local fallback = vim.loop.cwd()
@@ -41,7 +45,7 @@ local function _1_()
     local root = util.root_pattern(patterns)(pattern)
     return on_dir((root or fallback))
   end
-  vim.lsp.config("clojure_lsp", {root_dir = _4_})
+  vim.lsp.config("clojure_lsp", {root_dir = _5_})
   return vim.lsp.enable("clojure_lsp")
 end
-return {{"neovim/nvim-lspconfig", config = _1_}}
+return {{"barreiroleo/ltex-extra.nvim", ft = {"markdown", "text", "gitcommit", "xhtml"}}, {"neovim/nvim-lspconfig", config = _1_}}
